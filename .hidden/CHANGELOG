@@ -1,3 +1,6 @@
+* Mon Dec 07 2026 brian <brian@westwoodsvcs.com> 3.25.0
+- the symbol table class ShmSymbolTable is renamed SharedMemSymbolTable: the shmmem library exports a class of the same name, a program could not load both libraries; SharedMem.SymbolTable is now a SharedMemSymbolTable
+
 * Sat Nov 21 2026 brian <brian@westwoodsvcs.com> 3.24.26
 - 3.24.26 (the memsize/memfree/memused properties and notification fixes)
 

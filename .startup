@@ -2,7 +2,7 @@ TestNotifyFG
 Shared Memory object -sharedmem
 #sharedmem
 
-3.24.26
+3.25.0
 
 gb.debug
 gb.eval

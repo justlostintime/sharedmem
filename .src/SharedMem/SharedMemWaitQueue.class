@@ -35,7 +35,7 @@ Private bDelivering As Boolean = False                        ' a notify functio
 ' (QKindNew, QKindChanged) at 0, Integer symbol table slot at 4, Long slot generation at 8, it points to its
 ' variable in the table. A deleted event, QKindDeleted, carries the name, the slot may be used again at once:
 ' Integer kind, Integer name length, then the name and a zero in the entries after it.
-' Each variable has the list of the processes waiting for it in its symbol table slot (ShmSymbolTable.Waiters):
+' Each variable has the list of the processes waiting for it in its symbol table slot (SharedMemSymbolTable.Waiters):
 ' an Integer count, an Integer capacity, then the pids, after the allocation header. NotifyNew waits on #newvar,
 ' so its list holds the processes waiting for new variables; NotifyDeleted waits on #delnotifyq. SharedMem._put adds the events under its lock to the
 ' queues of the processes in the list of the variable, and writes their key, KeyNew or KeyChanged, to their pipes. The process takes the events from its queue and calls the notify functions of

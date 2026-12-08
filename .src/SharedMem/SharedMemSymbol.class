@@ -44,7 +44,7 @@ Public dataLength As Integer = 0          ' Length of the data portion of the bl
 
 Public LastWriteLength As Integer = 0     ' Length of the last data written to the memory
 
-' Where the record is in the shared symbol table (ShmSymbolTable), not saved with the record
+' Where the record is in the shared symbol table (SharedMemSymbolTable), not saved with the record
 Public SlotIndex As Integer = -1          ' the slot, -1 when not in the table
 Public SlotGen As Long = 0                ' the slot generation when this process read the record
 Public SlotVersion As Long = 0            ' the slot version when this process read the record

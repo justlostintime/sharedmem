@@ -61,7 +61,7 @@ Static Public SymbolTableDefaultLength As Integer = 4512000      ' 4mb the defau
 Static Private CollectionLastUpdate As Float = 0.0                              ' the time the last addition of item to collection happened
 
 '' Collection of the Symbols defined in the Shared Memory Area
-Static Public SymbolTable As New ShmSymbolTable              ' the shared symbol table, empty until Begin. As symbols must be defined befor         ' as symbols must be defined before a new task is started
+Static Public SymbolTable As New SharedMemSymbolTable              ' the shared symbol table, empty until Begin. As symbols must be defined befor         ' as symbols must be defined before a new task is started
 Static Public DefaultSaveLocation As String = User.Home & "/vars/" ' the default location for creating stored variables or mem
 Static Public LastMemorySync As String = "."                                        ' The Last file that was restored for memory
 Static Public NamedMemHandle As Integer = -1                                  ' Handle of the named memory area
@@ -318,7 +318,7 @@ Static Private Const TableSlotSize As Integer = 512
 '' Why the last Add returned False
 Static Public LastAddError As String = ""
 
-'' The lock for ShmSymbolTable, recursive: a table function called while SharedMem holds it takes it again
+'' The lock for SharedMemSymbolTable, recursive: a table function called while SharedMem holds it takes it again
 Static Public Sub TableLock() As Boolean
 
   Return LockMem("table")
@@ -668,8 +668,8 @@ Static Public Sub Begin(Optional blockSize As Variant = ".") As Boolean
       InitLock(ColMem.AddrReal(MemLock))
     Endif
 
-    ' the symbol table: a header at TableHeader, the slots from TableStart, see ShmSymbolTable
-    SymbolTable = New ShmSymbolTable(ColMem.AddrReal(TableHeader), ColMem.AddrReal(TableStart), CInt((CLong(CollectMemLen) - TableStart) \ TableSlotSize), InitSemaphors)
+    ' the symbol table: a header at TableHeader, the slots from TableStart, see SharedMemSymbolTable
+    SymbolTable = New SharedMemSymbolTable(ColMem.AddrReal(TableHeader), ColMem.AddrReal(TableStart), CInt((CLong(CollectMemLen) - TableStart) \ TableSlotSize), InitSemaphors)
 
   Endif
 
@@ -1040,7 +1040,7 @@ Static Public Sub End(Optional FileName As String = "\t\t") ' free all the block
   MemoryStorage = Null
   CollectionStorage = Null
 
-  SymbolTable = New ShmSymbolTable                                 ' not attached, empty
+  SymbolTable = New SharedMemSymbolTable                                 ' not attached, empty
   'WaitQueue.reset()
   LastMemorySync = ""
 
@@ -1802,7 +1802,7 @@ End
 
 Static Private Sub CollectionChanged() As Boolean
 
-  Return False                                              ' nothing to reload: ShmSymbolTable checks each variable as it is used
+  Return False                                              ' nothing to reload: SharedMemSymbolTable checks each variable as it is used
 
 End
 
